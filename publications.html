@@ -8,350 +8,96 @@
 <link rel="stylesheet" href="assets/css/style.css">
 
 <style>
-.pub-summary{
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:14px;
-  margin-top:28px;
-}
-.pub-stat{
-  position:relative;
-  overflow:hidden;
-  min-height:138px;
-  border:1px solid rgba(148,163,184,.22);
-  border-radius:18px;
-  padding:18px 18px 16px;
-  background:
-    radial-gradient(circle at 100% 0%,var(--stat-glow),transparent 46%),
-    linear-gradient(180deg,rgba(255,255,255,.98),rgba(248,250,252,.96));
-  box-shadow:0 10px 30px rgba(15,23,42,.07);
-  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
-}
-.pub-stat:hover{
-  transform:translateY(-4px);
-  box-shadow:0 16px 36px rgba(15,23,42,.12);
-  border-color:var(--stat-border);
-}
-.pub-stat::before{
-  content:"";
-  position:absolute;
-  inset:0 auto 0 0;
-  width:5px;
-  background:var(--stat-color);
-}
-.pub-stat::after{
-  content:"";
-  position:absolute;
-  width:86px;
-  height:86px;
-  border-radius:50%;
-  right:-28px;
-  bottom:-34px;
-  background:var(--stat-orb);
-  opacity:.65;
-}
-.pub-stat-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:18px;
-}
-.pub-stat-icon{
-  width:38px;
-  height:38px;
-  border-radius:11px;
-  display:grid;
-  place-items:center;
-  background:var(--stat-soft);
-  color:var(--stat-color);
-  border:1px solid var(--stat-border);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
-}
-.pub-stat-icon svg{
-  width:18px;
-  height:18px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-.pub-stat-number{
-  display:block;
-  font-size:2rem;
-  line-height:.95;
-  font-weight:850;
-  letter-spacing:-.04em;
-  color:var(--text);
-  position:relative;
-  z-index:1;
-}
-.pub-stat-label{
-  display:block;
-  margin-top:9px;
-  font-size:.79rem;
-  font-weight:750;
-  color:var(--muted);
-  line-height:1.3;
-  position:relative;
-  z-index:1;
-}
-.pub-stat.journal{
-  --stat-color:#2563eb;
-  --stat-soft:#eff6ff;
-  --stat-border:#bfdbfe;
-  --stat-glow:rgba(37,99,235,.14);
-  --stat-orb:rgba(37,99,235,.12);
-}
-.pub-stat.conference{
-  --stat-color:#7c3aed;
-  --stat-soft:#f5f3ff;
-  --stat-border:#ddd6fe;
-  --stat-glow:rgba(124,58,237,.13);
-  --stat-orb:rgba(124,58,237,.12);
-}
-.pub-stat.workshop{
-  --stat-color:#d97706;
-  --stat-soft:#fffbeb;
-  --stat-border:#fde68a;
-  --stat-glow:rgba(217,119,6,.13);
-  --stat-orb:rgba(217,119,6,.12);
-}
-.pub-stat.review{
-  --stat-color:#dc2626;
-  --stat-soft:#fef2f2;
-  --stat-border:#fecaca;
-  --stat-glow:rgba(220,38,38,.12);
-  --stat-orb:rgba(220,38,38,.10);
-}
-.pub-stat.total{
-  --stat-color:#059669;
-  --stat-soft:#ecfdf5;
-  --stat-border:#a7f3d0;
-  --stat-glow:rgba(5,150,105,.13);
-  --stat-orb:rgba(5,150,105,.12);
-}
-.pub-summary-note{
-  margin-top:11px;
-  font-size:.76rem;
-  color:var(--subtle);
-}
-[data-theme="dark"] .pub-stat{
-  background:
-    radial-gradient(circle at 100% 0%,var(--stat-glow),transparent 44%),
-    linear-gradient(180deg,rgba(21,28,44,.98),rgba(15,23,42,.98));
-  border-color:rgba(148,163,184,.18);
-}
-[data-theme="dark"] .pub-stat:hover{
-  border-color:var(--stat-border);
-}
-@media(max-width:1050px){
-  .pub-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(max-width:680px){
-  .pub-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pub-stat.total{grid-column:1/-1}
-  .pub-stat{min-height:126px}
-}
+/* Research and publications */
+.page-hero{padding:2.6rem 0 1.25rem}
+.publications-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem}
+.page-hero h1{font-size:clamp(2rem,4vw,2.85rem);line-height:1.12;margin:0 0 .65rem;letter-spacing:-.045em}
+.publications-intro .lead{max-width:760px;margin:0;font-size:1rem;line-height:1.7}
+.scholar-link{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;flex:none;padding:.7rem 1rem;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);font-size:.86rem;font-weight:650;white-space:nowrap;transition:color .15s,border-color .15s,background .15s}
+.scholar-link:hover{border-color:var(--blue-border);color:var(--blue);background:var(--blue-soft)}
+.scholar-link svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.scholar-link .external-arrow{width:14px;height:14px;color:var(--subtle)}
 
-/* Publications page layout polish */
-.pub-layout{
-  grid-template-columns:190px minmax(0,1fr);
-  gap:28px;
-  align-items:start;
-}
-.pub-layout>.toc{
-  align-self:start;
-  position:sticky;
-  top:88px;
-  height:auto!important;
-  min-height:0!important;
-  padding:14px;
-  border-radius:16px;
-  background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);
-  box-shadow:0 8px 24px rgba(15,23,42,.06);
-}
-.pub-layout>.toc strong{
-  display:block;
-  font-size:.76rem;
-  text-transform:uppercase;
-  letter-spacing:.08em;
-  color:var(--subtle);
-  margin:2px 4px 10px;
-}
-.pub-layout>.toc a{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:9px 10px;
-  border-radius:10px;
-  font-size:.82rem;
-  font-weight:700;
-  color:var(--muted);
-  transition:.18s ease;
-}
-.pub-layout>.toc a::before{
-  content:"";
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#cbd5e1;
-  flex:0 0 7px;
-}
-.pub-layout>.toc a:nth-of-type(1)::before{background:#2563eb}
-.pub-layout>.toc a:nth-of-type(2)::before{background:#dc2626}
-.pub-layout>.toc a:nth-of-type(3)::before{background:#7c3aed}
-.pub-layout>.toc a:hover{
-  background:var(--blue-soft);
-  color:var(--blue);
-  transform:translateX(2px);
-}
+.pub-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:1.75rem 0 0;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.pub-stat{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:1.05rem 1.4rem;border-right:1px solid var(--border);min-height:84px}
+.pub-stat:last-child{border-right:0}
+.pub-stat.total{background:var(--blue-soft)}
+.pub-stat-number{display:block;color:var(--text);font-size:1.85rem;font-weight:750;line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.pub-stat.total .pub-stat-number{color:var(--blue)}
+.pub-stat-label{display:block;margin-top:.3rem;color:var(--muted);font-size:.8rem;font-weight:600;line-height:1.4}
+.pub-summary-note{margin:.5rem 0 0;font-size:.72rem;color:var(--subtle);line-height:1.5}
 
-.pub-layout>div{min-width:0}
-.section-block{
-  position:relative;
-  margin-bottom:28px;
-  padding:22px;
-  border:1px solid var(--border);
-  border-radius:20px;
-  background:var(--card);
-  box-shadow:0 10px 30px rgba(15,23,42,.055);
-  overflow:hidden;
-}
-.section-block::before{
-  content:"";
-  position:absolute;
-  left:0;
-  top:0;
-  bottom:0;
-  width:5px;
-  background:var(--section-accent,#2563eb);
-}
-#journals{--section-accent:#2563eb}
-#review{--section-accent:#dc2626}
-#conferences{--section-accent:#7c3aed}
+.pub-layout{display:block;position:relative}
+.pub-layout>.toc{position:sticky;z-index:5;top:68px;display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;margin:0 0 2rem;padding:.45rem;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-sm)}
+.pub-layout>.toc a{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;flex:1 1 auto;padding:.65rem 1rem;border-radius:7px;color:var(--muted);font-size:.86rem;font-weight:600;text-align:center;transition:color .15s,background .15s}
+.pub-layout>.toc a:hover,.pub-layout>.toc a:focus-visible{color:var(--blue);background:var(--blue-soft)}
+.pub-layout>.toc a svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-.section-block .section-head{
-  margin:0 0 14px;
-  padding:0 0 14px;
-  border-bottom:1px solid var(--border);
-}
-.section-block .section-head h2{
-  margin:.18rem 0 0;
-  font-size:1.55rem;
-  letter-spacing:-.025em;
-}
-.section-block .section-head .eyebrow{
-  color:var(--section-accent);
-  font-size:.69rem;
-}
-.project-detail-link{
-  display:inline-block;
-  margin:6px 0 0;
-  color:var(--section-accent);
-  font-size:.86rem;
-  font-weight:700;
-  text-decoration:none;
-}
-.project-detail-link:hover{text-decoration:underline}
+.section-block{margin:0 0 2.5rem;scroll-margin-top:140px}
+.section-block .section-head{display:block;margin:0 0 1rem;padding:0}
+.section-block .section-head h2{font-size:1.6rem;line-height:1.25;margin:0;letter-spacing:-.035em;color:var(--text)}
+.section-block .section-head p{max-width:900px;margin:.6rem 0 0;color:var(--muted);font-size:.94rem;line-height:1.75}
 
-.section-block .pub-list{
-  display:grid;
-  gap:10px;
-}
-.section-block .pub-card{
-  display:grid;
-  grid-template-columns:72px minmax(0,1fr);
-  gap:14px;
-  align-items:start;
-  padding:15px 16px;
-  border:1px solid transparent;
-  border-radius:14px;
-  background:var(--bg);
-  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;
-}
-.section-block .pub-card:hover{
-  transform:translateY(-2px);
-  border-color:color-mix(in srgb,var(--section-accent) 28%,var(--border));
-  box-shadow:0 10px 22px rgba(15,23,42,.07);
-  background:var(--card);
-}
-.section-block .pub-year{
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  width:58px;
-  min-height:30px;
-  padding:5px 8px;
-  border-radius:999px;
-  background:color-mix(in srgb,var(--section-accent) 10%,white);
-  border:1px solid color-mix(in srgb,var(--section-accent) 24%,white);
-  color:var(--section-accent);
-  font-size:.75rem;
-  font-weight:850;
-}
-.section-block .pub-card h3{
-  margin:0 0 6px;
-  font-size:.98rem;
-  line-height:1.42;
-  color:var(--text);
-}
-.section-block .pub-card p{
-  margin:2px 0;
-  font-size:.82rem;
-  line-height:1.52;
-  color:var(--muted);
-}
-.section-block .pub-card .venue{
-  margin-top:6px;
-  color:var(--text);
-  font-weight:700;
-}
-#review .pub-card.highlight{
-  border:1px solid rgba(220,38,38,.18);
-  background:linear-gradient(135deg,rgba(254,242,242,.95),rgba(255,255,255,.98));
-  box-shadow:none;
-}
-#review .pub-card.highlight:hover{
-  border-color:rgba(220,38,38,.32);
-}
-[data-theme="dark"] .pub-layout>.toc{
-  background:linear-gradient(180deg,var(--card),rgba(15,23,42,.92));
-}
-[data-theme="dark"] .section-block .pub-year{
-  background:color-mix(in srgb,var(--section-accent) 16%,var(--card));
-  border-color:color-mix(in srgb,var(--section-accent) 35%,var(--border));
-}
-[data-theme="dark"] #review .pub-card.highlight{
-  background:linear-gradient(135deg,rgba(127,29,29,.16),rgba(21,28,44,.98));
-}
-@media(max-width:1024px){
-  .pub-layout{grid-template-columns:1fr}
-  .pub-layout>.toc{
-    position:static;
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-    padding:10px;
-  }
-  .pub-layout>.toc strong{width:100%;margin-bottom:2px}
-  .pub-layout>.toc a{background:var(--pill)}
-}
+.research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.research-tile{min-width:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:1.2rem 1.3rem;box-shadow:var(--shadow-sm)}
+.research-tile-header{display:flex;align-items:center;gap:.75rem}
+.research-tile-icon{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--blue-soft);color:var(--blue)}
+.research-tile-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.research-tile:nth-child(2) .research-tile-icon{background:#fff7ed;color:#c2410c}
+.research-tile:nth-child(3) .research-tile-icon{background:#ecfdf5;color:#047857}
+.research-tile:nth-child(4) .research-tile-icon{background:#f3e8ff;color:#7e22ce}
+.research-tile h3{font-size:1.02rem;line-height:1.4;font-weight:700;margin:0;letter-spacing:-.015em}
+.research-tile p{margin:.8rem 0 .6rem;color:var(--muted);font-size:.89rem;line-height:1.7}
+.research-tile .tags{gap:.4rem;margin:auto 0 0;padding-top:.6rem}
+.research-tile .tag{padding:.23rem .5rem;border:0;border-radius:5px;background:var(--pill);color:var(--muted);font-weight:500;font-size:.72rem;line-height:1.5}
+.research-tile.sponsored{grid-column:1/-1;border-color:var(--blue-border);background:var(--blue-soft);box-shadow:none}
+.research-tile.sponsored .research-tile-icon{background:var(--card)}
+.research-tile.sponsored .tag{background:var(--card)}
+[data-theme="dark"] .research-tile:nth-child(2) .research-tile-icon{background:rgba(249,115,22,.15);color:#fdba74}
+[data-theme="dark"] .research-tile:nth-child(3) .research-tile-icon{background:rgba(16,185,129,.15);color:#6ee7b7}
+[data-theme="dark"] .research-tile:nth-child(4) .research-tile-icon{background:rgba(168,85,247,.15);color:#d8b4fe}
+
+.section-block .pub-list{display:grid;gap:0;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:0 1.25rem;box-shadow:var(--shadow-sm)}
+.section-block .pub-card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:1.2rem;align-items:start;padding:1.2rem 0;border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent}
+.section-block .pub-card:last-child{border-bottom:0}
 .section-block .pub-card.has-thumbnail{grid-template-columns:minmax(180px,300px) minmax(0,1fr);align-items:center}
 .section-block .paper-thumb-wrap{display:grid;justify-items:start;gap:8px;min-width:0}
-.section-block .paper-thumbnail-link{display:block;width:100%;min-width:0;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:#fff;transition:border-color .15s,box-shadow .15s}
-.section-block .paper-thumbnail-link:hover{border-color:var(--blue);box-shadow:var(--shadow-sm)}
+.section-block .paper-thumbnail-link{display:block;width:100%;min-width:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff;transition:border-color .15s,box-shadow .15s}
+.section-block .paper-thumbnail-link:hover,.section-block .paper-thumbnail-link:focus-visible{border-color:var(--blue);box-shadow:var(--shadow-sm)}
 .section-block .paper-thumbnail{display:block;width:100%;height:auto}
-@media(max-width:620px){
-  .section-block{padding:16px;border-radius:16px}
-  .section-block .pub-card.has-thumbnail{grid-template-columns:1fr}
-  .section-block .paper-thumbnail-link{max-width:400px}
-  .section-block .pub-card{grid-template-columns:1fr;gap:8px;padding:14px}
-  .section-block .pub-year{width:max-content}
-  .section-block .section-head h2{font-size:1.35rem}
-}
+.section-block .pub-year{display:inline-flex;justify-content:center;align-items:center;min-width:54px;width:max-content;padding:.25rem .6rem;border-radius:5px;background:var(--pill);color:var(--muted);font-size:.74rem;font-weight:650;font-variant-numeric:tabular-nums}
+.section-block .pub-card h3{margin:0 0 .45rem;font-size:1rem;line-height:1.45;font-weight:700;color:var(--text)}
+.section-block .pub-card p{margin:.2rem 0;font-size:.86rem;line-height:1.6;color:var(--muted)}
+.section-block .pub-card .venue{font-weight:550;margin-top:.4rem;color:var(--blue)}
+.project-detail-link{display:inline-block;margin:.4rem 0 0;color:var(--blue);font-size:.84rem;font-weight:650}
+.project-detail-link:hover{text-decoration:underline}
+#review .pub-card.highlight{border:1px solid var(--border);border-radius:13px;background:var(--card);padding:1.1rem 1.25rem;box-shadow:var(--shadow-sm)}
+#review .pub-card.highlight .venue{color:var(--amber)}
+[data-theme="dark"] #review .pub-card.highlight .venue{color:#fbbf24}
 
+@media(max-width:900px){
+  .pub-stat{padding:1rem .85rem}
+  .pub-stat-label{font-size:.75rem}
+  .section-block .pub-card.has-thumbnail{grid-template-columns:minmax(160px,235px) minmax(0,1fr)}
+}
+@media(max-width:680px){
+  .page-hero{padding:1.6rem 0 1rem}
+  .publications-intro{display:grid;gap:.9rem;justify-items:start}
+  .pub-summary{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1.25rem}
+  .pub-stat{padding:.8rem 1rem;min-height:68px;border-bottom:1px solid var(--border)}
+  .pub-stat.total{grid-column:1/-1;border-right:0}
+  .pub-stat:nth-child(3),.pub-stat:nth-child(5){border-right:0}
+  .pub-stat:nth-last-child(-n+2){border-bottom:0}
+  .pub-layout>.toc{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:1.45rem}
+  .pub-layout>.toc a{justify-content:flex-start;font-size:.78rem;padding:.55rem .5rem;text-align:left}
+  .section-block{scroll-margin-top:85px;margin-bottom:1.8rem}
+  .section-block .section-head h2{font-size:1.4rem}
+  .research-grid{grid-template-columns:1fr;gap:.65rem}
+  .research-tile{padding:1rem}
+  .section-block .pub-list{padding:0 1rem}
+  .section-block .pub-card,.section-block .pub-card.has-thumbnail{grid-template-columns:1fr;gap:.75rem;padding:1rem 0}
+  .section-block .paper-thumbnail-link{max-width:400px}
+}
 </style></head><body>
 <nav class="site-nav">
   <div class="container nav-wrap">
@@ -367,32 +113,31 @@
     </div>
   </div>
 </nav>
-<main class="page-main"><section class="page-hero"><div class="container"><div class="eyebrow">Research & publications</div><h1>Research & publications</h1><p class="lead narrow">Research across human-centered AI, trustworthy machine learning, human–AI interaction, privacy, security, fairness, cognitive modeling, and extended reality.</p><div class="hero-actions"><a class="btn primary" href="https://scholar.google.com/citations?user=EDgwp6sAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></div>
+<main class="page-main"><section class="page-hero"><div class="container"><div class="publications-intro"><div><h1>Research &amp; Publications</h1><p class="lead">Research across human-centered AI, trustworthy machine learning, human–AI interaction, privacy, security, fairness, cognitive modeling, and extended reality.</p></div><a class="scholar-link" href="https://scholar.google.com/citations?user=EDgwp6sAAAAJ&hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-6 10 6-10 6-10-6Z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 9v8"/></svg>Google Scholar<svg class="external-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M21 14v7H3V3h7"/></svg></a></div>
 <div class="pub-summary" aria-label="Publication counts by category">
-  <div class="pub-stat journal"><div class="pub-stat-top"><span class="pub-stat-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7h8M8 11h8"/></svg></span></div><span class="pub-stat-number">4</span><span class="pub-stat-label">Journal Articles</span></div>
-  <div class="pub-stat conference"><div class="pub-stat-top"><span class="pub-stat-icon"><svg viewBox="0 0 24 24"><path d="M4 19v-7l8-5 8 5v7"/><path d="M7 19v-5h10v5"/><path d="M9 10V5h6v5"/></svg></span></div><span class="pub-stat-number">8</span><span class="pub-stat-label">Conference Papers</span></div>
-  <div class="pub-stat workshop"><div class="pub-stat-top"><span class="pub-stat-icon"><svg viewBox="0 0 24 24"><path d="M12 3v4M5.6 5.6l2.8 2.8M3 12h4M5.6 18.4l2.8-2.8M12 17v4M18.4 18.4l-2.8-2.8M17 12h4M18.4 5.6l-2.8 2.8"/><circle cx="12" cy="12" r="3"/></svg></span></div><span class="pub-stat-number">3</span><span class="pub-stat-label">Workshop / Adjunct</span></div>
-  <div class="pub-stat review"><div class="pub-stat-top"><span class="pub-stat-icon"><svg viewBox="0 0 24 24"><path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="M9 13l2 2 4-4"/></svg></span></div><span class="pub-stat-number">1</span><span class="pub-stat-label">Under Review</span></div>
-  <div class="pub-stat total"><div class="pub-stat-top"><span class="pub-stat-icon"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M6 16l4-4 3 3 5-7"/><path d="M17 8h3v3"/></svg></span></div><span class="pub-stat-number">15</span><span class="pub-stat-label">Published Works</span></div>
+  <div class="pub-stat total"><span class="pub-stat-number">15</span><span class="pub-stat-label">Published Works</span></div>
+  <div class="pub-stat journal"><span class="pub-stat-number">4</span><span class="pub-stat-label">Journal Articles</span></div>
+  <div class="pub-stat conference"><span class="pub-stat-number">8</span><span class="pub-stat-label">Conference Papers</span></div>
+  <div class="pub-stat workshop"><span class="pub-stat-number">3</span><span class="pub-stat-label">Workshop / Adjunct</span></div>
+  <div class="pub-stat review"><span class="pub-stat-number">1</span><span class="pub-stat-label">Under Review</span></div>
 </div>
 <div class="pub-summary-note">Counts reflect the publications currently listed on this page; the published total excludes the manuscript under review.</div></div></section>
-<section><div class="container pub-layout"><aside class="toc card"><strong>On this page</strong><a href="#research">Research focus</a><a href="#journals">Journal articles</a><a href="#review">Under review</a><a href="#conferences">Conference & workshop</a></aside><div>
-<div id="research" class="section-block"><div class="section-head"><div><div class="eyebrow">Research</div><h2>Research themes</h2><p>My work explores how intelligent systems can understand human behavior and cognitive states while supporting user safety, privacy, fairness, and well-being. I combine algorithm design, system prototyping, and experimental studies, with particular applications in extended reality and human–AI interaction.</p></div></div>
-<article class="research-row"><div><span class="number">01</span></div><div><h3>Cognitive &amp; behavioral modeling</h3><p>I develop probabilistic and multimodal learning methods to model human behavior, intent, cognitive load, engagement, and user performance, including uncertainty-aware prediction across changing XR contexts. A recurring goal is to move beyond static labels toward temporally meaningful, user-sensitive estimates.</p><div class="tags"><span class="tag">Cognitive Load</span><span class="tag">Engagement</span><span class="tag">Uncertainty</span><span class="tag">Multimodal Learning</span></div></div></article>
-<article class="research-row"><div><span class="number">02</span></div><div><h3>XR safety &amp; cybersickness</h3><p>I study cybersickness forecasting, probabilistic verification, personalized susceptibility modeling, and hazard-aware MR systems. This includes predictive modeling from multimodal signals and system-level interventions that help users before risk becomes critical.</p><div class="tags"><span class="tag">Cybersickness</span><span class="tag">Safety</span><span class="tag">Bayesian Networks</span><span class="tag">Few-Shot Learning</span></div></div></article>
-<article class="research-row"><div><span class="number">03</span></div><div><h3>Privacy &amp; security for immersive systems</h3><p>XR sensors capture behavioral signals that can expose sensitive attributes. My work explores targeted feature obfuscation, progressive adversarial privacy, and privacy–utility tradeoffs that reduce demographic leakage while preserving task-relevant information.</p><div class="tags"><span class="tag">Privacy</span><span class="tag">Security</span><span class="tag">Eye Tracking</span><span class="tag">Behavioral Biometrics</span></div></div></article>
-<article class="research-row"><div><span class="number">04</span></div><div><h3>Human-centered AI &amp; fairness</h3><p>I investigate how algorithmic bias, security threats, and human–AI interactions affect users, with the goal of developing trustworthy intelligent systems that support human needs and limitations.</p><div class="tags"><span class="tag">AI Fairness</span><span class="tag">Human–AI Interaction</span><span class="tag">Trustworthy AI</span><span class="tag">Well-Being</span></div></div></article>
-<article class="research-row"><div><span class="number">05</span></div><div><h3>Sponsored cognitive-security research</h3><p>As a Graduate Research Assistant in HiX Lab, I contribute to DARPA-funded research on intrinsic cognitive security, including engagement, cognitive state modeling, immersive-system safety, and privacy. Award: HR00112420366.</p><div class="tags"><span class="tag">DARPA</span><span class="tag">Cognitive Security</span><span class="tag">Mixed Reality</span></div></div></article>
+<section><div class="container pub-layout"><nav class="toc" aria-label="On this page"><a href="#research"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>Research themes</a><a href="#journals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h15v18H5a2 2 0 0 1 0-4h15M5 3v14M9 7h7M9 11h7"/></svg>Journal articles</a><a href="#conferences"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H4zM12 17v5M8 22h8M8 9h8M8 13h5"/></svg>Conference &amp; workshop</a><a href="#review"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Under review</a></nav><div>
+<div id="research" class="section-block"><div class="section-head"><div><h2>Research themes</h2><p>My work explores how intelligent systems can understand human behavior and cognitive states while supporting user safety, privacy, fairness, and well-being. I combine algorithm design, system prototyping, and experimental studies, with particular applications in extended reality and human–AI interaction.</p></div></div>
+<div class="research-grid">
+<article class="research-tile"><div class="research-tile-header"><span class="research-tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 5a3 3 0 0 0-4 3 3 3 0 0 0 0 5 3 3 0 0 0 3 5 4 4 0 0 0 5 2M16 5a3 3 0 0 1 4 3 3 3 0 0 1 0 5 3 3 0 0 1-3 5 4 4 0 0 1-5 2M8 9h4M12 15h4"/></svg></span><h3>Cognitive &amp; behavioral modeling</h3></div><p>I develop probabilistic and multimodal learning methods to model human behavior, intent, cognitive load, engagement, and user performance, including uncertainty-aware prediction across changing XR contexts. A recurring goal is to move beyond static labels toward temporally meaningful, user-sensitive estimates.</p><div class="tags"><span class="tag">Cognitive Load</span><span class="tag">Engagement</span><span class="tag">Uncertainty</span><span class="tag">Multimodal Learning</span></div></article>
+<article class="research-tile"><div class="research-tile-header"><span class="research-tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l2-6 4 12 2-6h7"/></svg></span><h3>XR safety &amp; cybersickness</h3></div><p>I study cybersickness forecasting, probabilistic verification, personalized susceptibility modeling, and hazard-aware MR systems. This includes predictive modeling from multimodal signals and system-level interventions that help users before risk becomes critical.</p><div class="tags"><span class="tag">Cybersickness</span><span class="tag">Safety</span><span class="tag">Bayesian Networks</span><span class="tag">Few-Shot Learning</span></div></article>
+<article class="research-tile"><div class="research-tile-header"><span class="research-tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4 3.5 7.2 8 9 4.5-1.8 8-5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg></span><h3>Privacy &amp; security for immersive systems</h3></div><p>XR sensors capture behavioral signals that can expose sensitive attributes. My work explores targeted feature obfuscation, progressive adversarial privacy, and privacy–utility tradeoffs that reduce demographic leakage while preserving task-relevant information.</p><div class="tags"><span class="tag">Privacy</span><span class="tag">Security</span><span class="tag">Eye Tracking</span><span class="tag">Behavioral Biometrics</span></div></article>
+<article class="research-tile"><div class="research-tile-header"><span class="research-tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16M7 7l-4 8h8L7 7Zm10 0-4 8h8l-4-8Z"/></svg></span><h3>Human-centered AI &amp; fairness</h3></div><p>I investigate how algorithmic bias, security threats, and human–AI interactions affect users, with the goal of developing trustworthy intelligent systems that support human needs and limitations.</p><div class="tags"><span class="tag">AI Fairness</span><span class="tag">Human–AI Interaction</span><span class="tag">Trustworthy AI</span><span class="tag">Well-Being</span></div></article>
+<article class="research-tile sponsored"><div class="research-tile-header"><span class="research-tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4 3.5 7.2 8 9 4.5-1.8 8-5 8-9V6l-8-3Z"/><path d="m12 7 1.2 3.8 4 .2-3.1 2.4.9 3.7-3-2.3-3 2.3.9-3.7L6.8 11l4-.2L12 7Z"/></svg></span><h3>Sponsored cognitive-security research</h3></div><p>As a Graduate Research Assistant in HiX Lab, I contribute to DARPA-funded research on intrinsic cognitive security, including engagement, cognitive state modeling, immersive-system safety, and privacy. Award: HR00112420366.</p><div class="tags"><span class="tag">DARPA</span><span class="tag">Cognitive Security</span><span class="tag">Mixed Reality</span></div></article>
 </div>
-<div id="journals" class="section-block"><div class="section-head"><div><div class="eyebrow">Journals</div><h2>Journal publications</h2></div></div>
+</div>
+<div id="journals" class="section-block"><div class="section-head"><div><h2>Journal publications</h2></div></div>
 <div class="pub-list">
 <article class="pub-card has-thumbnail"><div class="paper-thumb-wrap"><a class="paper-thumbnail-link" href="assets/images/who-are-you-vr-privacy.png" target="_blank" rel="noopener" aria-label="Open full-size progressive adversarial privacy diagram"><img class="paper-thumbnail" src="assets/images/who-are-you-vr-privacy.png" alt="Progressive adversarial privacy framework balancing demographic privacy and data utility in virtual reality" width="1626" height="373" loading="lazy"></a><span class="pub-year">2026</span></div><div><h3>Who Are You in Virtual Reality? Suppressing Demographic Leakage via Progressive Adversarial Privacy.</h3><p>Nasim Ahmed, Rifatul Islam</p><p class="venue">IEEE Transactions on Visualization and Computer Graphics (TVCG) · Presented at IEEE ISMAR 2026</p></div></article><article class="pub-card has-thumbnail"><div class="paper-thumb-wrap"><a class="paper-thumbnail-link" href="assets/images/not-everyone-gets-sick-the-same-way.png" target="_blank" rel="noopener" aria-label="Open full-size Bayesian cybersickness prediction framework"><img class="paper-thumbnail" src="assets/images/not-everyone-gets-sick-the-same-way.png" alt="Personalized Bayesian network cybersickness prediction framework incorporating individual differences and showing performance gains over CNN and LSTM baselines" width="1880" height="392" loading="lazy"></a><span class="pub-year">2026</span></div><div><h3>Not Everyone Gets Sick the Same Way: Personalized Cybersickness Prediction via Bayesian Networks with Individual Susceptibility Modeling.</h3><p>Nasim Ahmed, P. Wu, K. Huang, B. Li, T. Lan, G. Tan, M. Imani, R. Islam</p><p class="venue">IEEE Transactions on Visualization and Computer Graphics (TVCG) · Presented at IEEE ISMAR 2026</p></div></article><article class="pub-card has-thumbnail"><div class="paper-thumb-wrap"><a class="paper-thumbnail-link" href="assets/images/robust-engagement-estimation.png" target="_blank" rel="noopener" aria-label="Open full-size robust engagement estimation framework"><img class="paper-thumbnail" src="assets/images/robust-engagement-estimation.png" alt="Robust mixed reality engagement estimation pipeline using multimodal inputs, contrastive encoding, and a lightweight regressor for safety-aware mitigation" width="787" height="312" loading="lazy"></a><span class="pub-year">2026</span></div><div><h3>Robust Engagement Estimation in Mixed Reality Under Cognitive Attack.</h3><p>P. Wu, K. Huang, M. Zhu, Z. Zhou, J. Jiang, Nasim Ahmed, et al.</p><p class="venue">IEEE Transactions on Visualization and Computer Graphics (TVCG) · Presented at IEEE ISMAR 2026</p></div></article><article class="pub-card has-thumbnail"><div class="paper-thumb-wrap"><a class="paper-thumbnail-link" href="assets/images/human-task-performance.png" target="_blank" rel="noopener" aria-label="Open full-size extended reality device examples"><img class="paper-thumbnail" src="assets/images/human-task-performance.png" alt="Examples of virtual reality, mixed reality, and augmented reality devices used for human task performance" width="1925" height="740" loading="lazy"></a><span class="pub-year">2025</span></div><div><h3>Human task performance and associated internal states in extended reality: a systematic review of cognitive, psychophysiological, and physiological dimensions.</h3><p>Nasim Ahmed, P. Wu, K. Huang, S. Jung, H. Rheem, G. Tan, M. Imani, R. Islam</p><p class="venue">Frontiers in Virtual Reality, 6, Article 1589256 · DOI: 10.3389/frvir.2025.1589256</p></div></article>
 </div></div>
 
-<div id="review" class="section-block"><div class="section-head"><div><div class="eyebrow">Under Review</div><h2>Manuscripts under review</h2></div></div>
-<article class="pub-card highlight"><div class="pub-year">2027</div><div><h3>NDSS 2027 (Fall Cycle)</h3><p>Manuscript currently under peer review at the Network and Distributed System Security Symposium.</p><p class="venue">Status: Under Review</p></div></article></div>
-
-<div id="conferences" class="section-block"><div class="section-head"><div><div class="eyebrow">Proceedings</div><h2>Conference & workshop publications</h2></div></div>
+<div id="conferences" class="section-block"><div class="section-head"><div><h2>Conference & workshop publications</h2></div></div>
 <div class="pub-list">
 <article class="pub-card has-thumbnail"><div class="paper-thumb-wrap"><a class="paper-thumbnail-link" href="assets/images/believe-it-engage-it.png" target="_blank" rel="noopener" aria-label="Open full-size Believe It Engage It dataset figure"><img class="paper-thumbnail" src="assets/images/believe-it-engage-it.png" alt="Mixed reality dataset scenarios showing the task environment, misleading visual cue, and conflicting audio instruction" width="1322" height="347" loading="lazy"></a><span class="pub-year">2026</span></div><div><h3>Believe It. Engage It.: A Mixed Reality Dataset of Engagement, Cognitive Load, Physical Load, Cybersickness, and Task Performance Under Cognitive Attack.</h3><p>Nasim Ahmed et al.</p><p class="venue">IEEE International Symposium on Mixed and Augmented Reality (ISMAR)</p></div></article>
 <article class="pub-card has-thumbnail"><div class="paper-thumb-wrap"><a class="paper-thumbnail-link" href="assets/images/one-size-does-not-fit-all.png" target="_blank" rel="noopener" aria-label="Open full-size personalized cybersickness forecasting framework"><img class="paper-thumbnail" src="assets/images/one-size-does-not-fit-all.png" alt="Asymmetric few-shot meta-learning pipeline for personalized cybersickness forecasting, model adaptation, and performance improvements" width="1840" height="412" loading="lazy"></a><span class="pub-year">2026</span></div><div><h3>One Size Does Not Fit All: Personalized Cybersickness Forecasting with Asymmetric Few-Shot Meta-Learning.</h3><p>Nasim Ahmed et al.</p><p class="venue">IEEE International Symposium on Mixed and Augmented Reality (ISMAR)</p></div></article>
@@ -405,4 +150,8 @@
 <article class="pub-card has-thumbnail"><div class="paper-thumb-wrap"><a class="paper-thumbnail-link" href="assets/images/towards-safer-mixed-reality.png" target="_blank" rel="noopener" aria-label="Open full-size mixed reality auditory warnings figure"><img class="paper-thumbnail" src="assets/images/towards-safer-mixed-reality.png" alt="Mixed reality auditory collision warning examples at one-meter and two-meter distances from a real-world chair" width="1620" height="531" loading="lazy"></a><span class="pub-year">2025</span></div><div><h3>Towards safer mixed reality with auditory warnings for uncontrolled indoor settings.</h3><p>Nasim Ahmed, T. Choi, X. Zhang, S. Islam, R. Islam</p><p class="venue">IEEE VR Workshops</p></div></article>
 <article class="pub-card has-thumbnail"><div class="paper-thumb-wrap"><a class="paper-thumbnail-link" href="assets/images/context-aware-collision-warning.png" target="_blank" rel="noopener" aria-label="Open full-size context-aware collision warning framework"><img class="paper-thumbnail" src="assets/images/context-aware-collision-warning.png" alt="Immersive navigation and cognitive tasks with context-aware hazard detection, multimodal collision warnings, and task performance assessment" width="1652" height="615" loading="lazy"></a><span class="pub-year">2025</span></div><div><h3>Investigating the impact of context-aware collision warning modalities on dual-task performance in immersive environments.</h3><p>Nasim Ahmed</p><p class="venue">IEEE ISMAR Adjunct</p></div></article>
 <article class="pub-card"><div class="pub-year">2023</div><div><h3>Online judge contest rating prediction using linear regression and K-neighbors regressor.</h3><p>Nasim Ahmed, R. Hasan, E. Hassan</p><p class="venue">International Conference on Engineering Research and Innovation Education (ICERIE)</p></div></article>
-</div></div></div></div></section></main><footer><div class="container footer-grid"><div><strong>Nasim Ahmed</strong><p class="small">PhD Student · Human-Centered Immersive eXperience Lab · Kennesaw State University</p></div><div class="footer-links"><a href="https://scholar.google.com/citations?user=EDgwp6sAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://github.com/Nasim-Ahmed-CS" target="_blank" rel="noopener">GitHub</a><a href="https://orcid.org/0009-0006-5343-3370" target="_blank" rel="noopener">ORCID</a></div></div><div class="container small footer-bottom">© <span id="year"></span> Nasim Ahmed.</div></footer><script src="assets/js/main.js"></script></body></html>
+</div></div>
+<div id="review" class="section-block"><div class="section-head"><div><h2>Manuscripts under review</h2></div></div>
+<article class="pub-card highlight"><div class="pub-year">2027</div><div><h3>NDSS 2027 (Fall Cycle)</h3><p>Manuscript currently under peer review at the Network and Distributed System Security Symposium.</p><p class="venue">Status: Under Review</p></div></article></div>
+
+</div></div></section></main><footer><div class="container footer-grid"><div><strong>Nasim Ahmed</strong><p class="small">PhD Student · Human-Centered Immersive eXperience Lab · Kennesaw State University</p></div><div class="footer-links"><a href="https://scholar.google.com/citations?user=EDgwp6sAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://github.com/Nasim-Ahmed-CS" target="_blank" rel="noopener">GitHub</a><a href="https://orcid.org/0009-0006-5343-3370" target="_blank" rel="noopener">ORCID</a></div></div><div class="container small footer-bottom">© <span id="year"></span> Nasim Ahmed.</div></footer><script src="assets/js/main.js"></script></body></html>
