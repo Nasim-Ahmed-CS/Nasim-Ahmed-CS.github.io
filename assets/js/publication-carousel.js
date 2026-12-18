@@ -1,4 +1,4 @@
-﻿const carousel = document.querySelector(".featured-carousel");
+const carousel = document.querySelector(".featured-carousel");
 
 if (carousel) {
   const slides = [...carousel.querySelectorAll(".featured-slide")];
@@ -7,23 +7,21 @@ if (carousel) {
   const pauseButton = carousel.querySelector(".featured-pause");
   const pauseIcons = pauseButton.querySelectorAll(".featured-pause-icon");
   const slideRegion = carousel.querySelector(".featured-slides");
-  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   let active = 0;
-  let paused = motionPreference.matches;
-  let hovered = false;
+  let paused = false;
   let focused = false;
   let timer;
 
   function updatePlayback() {
     clearTimeout(timer);
-    const rotating = !paused && !hovered && !focused && !document.hidden;
+    const rotating = !paused && !focused && !document.hidden;
     slideRegion.setAttribute("aria-live", rotating ? "off" : "polite");
     pauseButton.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
     pauseIcons[0].hidden = paused;
     pauseIcons[1].hidden = !paused;
 
     if (rotating) {
-      timer = setTimeout(() => showSlide(active + 1), 7000);
+      timer = setTimeout(() => showSlide(active + 1), 4000);
     }
   }
 
@@ -47,20 +45,12 @@ if (carousel) {
     dot.addEventListener("click", () => showSlide(index));
   });
 
-  carousel.addEventListener("mouseenter", () => {
-    hovered = true;
-    updatePlayback();
-  });
-  carousel.addEventListener("mouseleave", () => {
-    hovered = false;
-    updatePlayback();
-  });
-  carousel.addEventListener("focusin", () => {
+  slideRegion.addEventListener("focusin", () => {
     focused = true;
     updatePlayback();
   });
-  carousel.addEventListener("focusout", (event) => {
-    focused = carousel.contains(event.relatedTarget);
+  slideRegion.addEventListener("focusout", (event) => {
+    focused = slideRegion.contains(event.relatedTarget);
     updatePlayback();
   });
   carousel.addEventListener("keydown", (event) => {
@@ -71,11 +61,6 @@ if (carousel) {
   });
 
   document.addEventListener("visibilitychange", updatePlayback);
-  motionPreference.addEventListener("change", (event) => {
-    paused = event.matches;
-    updatePlayback();
-  });
-
   controls.hidden = false;
   updatePlayback();
 }
